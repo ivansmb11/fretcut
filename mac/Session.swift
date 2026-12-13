@@ -10,7 +10,7 @@ final class AssistantSession {
   deinit { try? files.removeItem(at: url) }
 
   func open(provider: String, prompt: String) throws {
-    guard ["codex", "claude"].contains(provider), !prompt.isEmpty, prompt.count <= 3000,
+    guard provider == "claude", !prompt.isEmpty, prompt.count <= 3000,
       let binary = Bundle.main.executableURL?.path
     else { throw StudioError("Petición inválida.") }
     let home = files.homeDirectoryForCurrentUser.path
@@ -30,22 +30,11 @@ final class AssistantSession {
       at: url, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
     let command = url.appendingPathComponent("Fretcut.command")
     let args = ["--mcp", id.uuidString]
-    let options: [String]
-    if provider == "codex" {
-      let encoder = JSONEncoder()
-      encoder.outputFormatting = [.withoutEscapingSlashes]
-      let path = String(decoding: try encoder.encode(binary), as: UTF8.self)
-      let arguments = String(decoding: try encoder.encode(args), as: UTF8.self)
-      options = [
-        "-c", "mcp_servers.fretcut.command=" + path, "-c", "mcp_servers.fretcut.args=" + arguments,
-      ]
-    } else {
-      let config = url.appendingPathComponent("servers.json")
-      let server: Object = ["type": "stdio", "command": binary, "args": args]
-      try JSONSerialization.data(withJSONObject: ["mcpServers": ["fretcut": server]]).write(
-        to: config)
-      options = ["--strict-mcp-config", "--mcp-config", config.path]
-    }
+    let config = url.appendingPathComponent("servers.json")
+    let server: Object = ["type": "stdio", "command": binary, "args": args]
+    try JSONSerialization.data(withJSONObject: ["mcpServers": ["fretcut": server]]).write(
+      to: config)
+    let options = ["--strict-mcp-config", "--mcp-config", config.path]
     let text = """
       Compón un arreglo para Fretcut siguiendo esta descripción musical. No leas archivos ni ejecutes comandos.
       Devuelve el arreglo mediante la herramienta MCP fretcut create_riff para que lo revise en el editor.

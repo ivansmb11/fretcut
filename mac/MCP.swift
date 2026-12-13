@@ -45,10 +45,35 @@ private let schema: Object = [
     ] as Object,
   ] as Object,
 ]
+let arrangementDescription =
+  "Send a draft to Fretcut for review. 4/4, 16 steps per bar. Use unique zero-based steps below bars*16. Hold in steps, bend in semitones. String 1 is high E on guitars (cherry Strat or guitar), high G on four-string bass. Optional guitar chord and stroke override string and fret. Pedals 0-100."
+
+// Structured Outputs requires every property to be named in required.
+// Keep Claude's existing MCP schema and make unused expressions nullable here.
+func arrangementSchema() -> Object {
+  var result = schema
+  var props = result["properties"] as! Object
+  var events = props["events"] as! Object
+  var note = event
+  var fields = note["properties"] as! Object
+  for key in fields.keys where !["step", "string", "fret", "hold"].contains(key) {
+    fields[key] = ["anyOf": [fields[key]!, ["type": "null"]]]
+  }
+  note["properties"] = fields
+  note["required"] = fields.keys.sorted()
+  events["items"] = note
+  props["events"] = events
+  var pedals = props["pedals"] as! Object
+  pedals["required"] = (pedals["properties"] as! Object).keys.sorted()
+  props["pedals"] = pedals
+  result["properties"] = props
+  result["required"] = props.keys.sorted()
+  return result
+}
+
 private let tool: Object = [
   "name": "create_riff",
-  "description":
-    "Send a draft to Fretcut for review. 4/4, 16 steps per bar. Use unique zero-based steps below bars*16. Hold in steps, bend in semitones. String 1 is high E on guitars (cherry Strat or guitar), high G on four-string bass. Optional guitar chord and stroke override string and fret. Pedals 0-100.",
+  "description": arrangementDescription,
   "inputSchema": schema,
 ]
 
@@ -68,7 +93,7 @@ func runServer(_ id: UUID) {
         [
           "protocolVersion": versions.contains(version) ? version : versions[0],
           "capabilities": ["tools": Object()],
-          "serverInfo": ["name": "fretcut", "version": "1.0.0"],
+          "serverInfo": ["name": "fretcut", "version": "1.1.0"],
         ] as Object
     case "ping": reply["result"] = Object()
     case "tools/list": reply["result"] = ["tools": [tool]]

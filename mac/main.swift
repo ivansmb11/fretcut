@@ -33,6 +33,16 @@ final class Editor: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
   let page = Bundle.main.url(forResource: "Fretcut", withExtension: "html")!
   var export: ExportFile?
   var session: AssistantSession?
+  let chat = ChatGPT()
+  weak var editorView: WKWebView?
+
+  @objc func projectCommand(_ sender: NSMenuItem) {
+    guard let command = sender.representedObject as? String, let view = editorView, view.url == page
+    else { return }
+    view.callAsyncJavaScript(
+      "window.projectCommand(command)", arguments: ["command": command], in: nil, in: .page,
+      completionHandler: nil)
+  }
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     let menu = NSMenu()
@@ -46,6 +56,19 @@ final class Editor: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
     main.addItem(
       withTitle: "Salir de Fretcut", action: #selector(NSApplication.terminate(_:)),
       keyEquivalent: "q")
+    let fileMenu = NSMenu(title: "Archivo")
+    menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = fileMenu
+    for (title, key, cmd) in [
+      ("Mis proyectos", "l", "home"), ("Nuevo proyecto…", "n", "new"),
+      ("Abrir proyecto…", "o", "open"),
+      ("Guardar una copia…", "s", "save"), ("Cerrar proyecto", "w", "home"),
+      ("Crear con IA…", "i", "compose"),
+    ] {
+      let item = fileMenu.addItem(
+        withTitle: title, action: #selector(projectCommand(_:)), keyEquivalent: key)
+      item.target = self
+      item.representedObject = cmd
+    }
     let edit = NSMenu(title: "Edición")
     menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
     for (name, cmd, key) in [
@@ -61,6 +84,7 @@ final class Editor: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
     settings.userContentController.addScriptMessageHandler(
       self, contentWorld: .page, name: "fretcut")
     let view = WKWebView(frame: .zero, configuration: settings)
+    editorView = view
     view.uiDelegate = self
     view.navigationDelegate = self
     let screen = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1350, height: 900)
@@ -83,6 +107,7 @@ final class Editor: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
 
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
   func applicationWillTerminate(_ notification: Notification) {
+    chat.cancel()
     export = nil
     session = nil
   }
@@ -124,6 +149,8 @@ final class Editor: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
     let id = body["id"] as? String
     do {
       switch body["action"] as? String {
+      case "account", "loginChat", "generate", "cancelChat":
+        chat.handle(body, reply: reply)
       case "compose":
         let assistant = AssistantSession()
         try assistant.open(
