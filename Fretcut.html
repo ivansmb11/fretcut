@@ -1709,7 +1709,7 @@ p:empty {
             <button class="minor" id="wav"><i data-icon="export"></i>Guardar WAV</button>
           </div>
           <p id="fxHint">
-            The same tone goes to playback, WAV, and video. Clean turns off all pedals.
+            El mismo tono se aplica al video y al WAV. El modo limpio desactiva todos los pedales.
           </p>
           <label id="synthChoice" class="check" hidden
             ><input id="synthOnly" type="checkbox" />Usar el sintetizador al reproducir y
@@ -5705,6 +5705,64 @@ const Video = (() => {
     };
     return { video, sound };
   }
+  // Apple's AAC-LC encoder adds 2112 leading samples and rounds the end to a
+  // complete packet. Only adjust our in-memory muxer's known 32-bit layout.
+  // This leaves every encoded sample intact and selects a gapless time range.
+  function appleTiming(buffer, samples, frames) {
+    const bytes = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    const get = (i) => view.getUint32(i);
+    const put = (i, n) => view.setUint32(i, n);
+    function boxes(start, end, tag) {
+      const result = [];
+      for (let i = start; i + 8 <= end;) {
+        const size = get(i);
+        if (size < 8 || i + size > end) break;
+        if (String.fromCharCode(...bytes.subarray(i + 4, i + 8)) === tag) result.push(i);
+        i += size;
+      }
+      return result;
+    }
+    const children = (parent, tag) => boxes(parent + 8, parent + get(parent), tag);
+    const child = (parent, tag) => children(parent, tag)[0];
+    const [moov] = boxes(0, bytes.length, 'moov');
+    const [mdat] = boxes(0, bytes.length, 'mdat');
+    if (!(moov < mdat)) return [buffer];
+    const mvhd = child(moov, 'mvhd');
+    if (!mvhd || bytes[mvhd + 8] !== 0 || get(mvhd + 20) !== 1000) return [buffer];
+    const offsets = [];
+    let track, header, insert;
+    for (const tr of children(moov, 'trak')) {
+      const media = child(tr, 'mdia'),
+        mdhd = child(media, 'mdhd'),
+        hdr = child(tr, 'tkhd');
+      if (child(tr, 'edts') || bytes[mdhd + 8] !== 0 || bytes[hdr + 8] !== 0) return [buffer];
+      if (get(mdhd + 20) === 48000) {
+        const padding = get(mdhd + 24) - samples;
+        if (padding < 2112 || padding >= 4160) return [buffer];
+        track = tr;
+        header = hdr;
+        insert = media;
+      }
+      const table = child(child(child(media, 'minf'), 'stbl'), 'stco');
+      if (!table) return [buffer];
+      for (let i = 0; i < get(table + 12); i++) offsets.push(table + 16 + i * 4);
+    }
+    if (!track || offsets.some((i) => get(i) < mdat + 8 || get(i) > 0xffffffff - 36))
+      return [buffer];
+    const ms = Math.round(samples / 48);
+    const edit = new DataView(new ArrayBuffer(36));
+    // edts > elst, one interval, media start in 48 kHz samples, rate 1.0.
+    [36, 0x65647473, 28, 0x656c7374, 0, 1, ms, 2112, 65536].forEach((v, i) =>
+      edit.setUint32(i * 4, v),
+    );
+    for (const i of offsets) put(i, get(i) + 36);
+    put(moov, get(moov) + 36);
+    put(track, get(track) + 36);
+    put(header + 28, ms);
+    put(mvhd + 24, Math.round((frames * 1000) / fps));
+    return [bytes.subarray(0, insert), edit, bytes.subarray(insert)];
+  }
   async function encode(canvas, tl, audio, draw, progress, signal) {
     const { video, sound } = configuration(canvas, audio);
     const supported =
@@ -5742,7 +5800,12 @@ const Video = (() => {
       new AudioEncoder({
         output: (chunk, m) => {
           try {
-            mux.addAudioChunk(chunk, m);
+            // WebKit passes a complete MPEG-4 ES descriptor (tag 3).
+            // mp4-muxer writes its own wrapper using our AAC-LC sample
+            // rate and channel count. Avoid nesting the second descriptor.
+            const desc = m?.decoderConfig?.description;
+            const wrapped = desc && new Uint8Array(desc)[0] === 3;
+            mux.addAudioChunk(chunk, wrapped ? undefined : m);
           } catch (e) {
             error(e);
           }
@@ -5803,7 +5866,11 @@ const Video = (() => {
       await Promise.all([v.flush(), a?.flush()]);
       check();
       mux.finalize();
-      return new Blob([target.buffer], { type: 'video/mp4' });
+      const parts =
+        audio && audio.sampleRate === 48000 && /Mac/.test(navigator.platform)
+          ? appleTiming(target.buffer, audio.length, frames)
+          : [target.buffer];
+      return new Blob(parts, { type: 'video/mp4' });
     } finally {
       if (v.state !== 'closed') v.close();
       if (a && a.state !== 'closed') a.close();
