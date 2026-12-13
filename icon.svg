@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Fretcut</title>
+  <path fill="#ff966d" fill-rule="evenodd" d="M5 8C10 2 33 1 41 7c7 5 3 17-3 26-5 7-10 12-14 12S13 38 8 29C4 21 1 13 5 8Zm14.5 5.7v15.6c0 1.3 1.3 1.8 2.4 1.15l12.3-7.67c1.15-.71 1.15-1.85 0-2.56L21.9 12.55c-1.1-.65-2.4-.15-2.4 1.15Z"/>
+  <path stroke="#17171a" stroke-width="2.4" stroke-linecap="round" d="M3 17h11M5 22h9m-7 5h7"/>
+</svg>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#18181b" />
+    <title>Fretcut</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="vendor/mp4-muxer.js" defer></script>
+    <script src="src/score.js" defer></script>
+    <script src="src/bass.js" defer></script>
+    <script src="src/reel.js" defer></script>
+    <script src="src/backing.js" defer></script>
+    <script src="src/sound.js" defer></script>
+    <script src="src/video.js" defer></script>
+    <script src="src/import.js" defer></script>
+    <script src="src/pedals.js" defer></script>
+    <script src="src/opening.js" defer></script>
+    <script src="src/transport.js" defer></script>
+    <script src="src/desktop.js" defer></script>
+    <script src="src/studio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icon.svg" alt="" width="37" height="37" />Fretcut</div>
+      <button id="projectTitle" title="Editar el título" aria-label="Editar el título">
+        <span id="projectName"></span><i data-icon="edit"></i>
+      </button>
+      <nav aria-label="Proyecto">
+        <button id="compose" title="Crear con IA" aria-label="Crear con IA">
+          <i data-icon="spark"></i><span>Crear con IA</span>
+        </button>
+        <button id="open" title="Abrir proyecto" aria-label="Abrir proyecto">
+          <i data-icon="folder"></i><span>Abrir</span>
+        </button>
+        <button id="save" title="Guardar proyecto" aria-label="Guardar proyecto">
+          <i data-icon="save"></i><span>Guardar</span>
+        </button>
+        <button id="export" class="gold">
+          <i data-icon="export"></i>Exportar<span>video</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <aside id="library" aria-label="Instrumentos">
+        <div class="libraryHead">
+          <h2>Instrumentos</h2>
+          <button id="closeLibrary" aria-label="Cerrar instrumentos">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <div id="basses">
+          <h3>Guitarras <span>6 cuerdas</span></h3>
+          <button data-bass="cherry">
+            <canvas width="640" height="180"></canvas><span>Cherry Strat</span>
+          </button>
+          <button data-bass="guitar">
+            <canvas width="640" height="180"></canvas><span>Electric Seafoam</span>
+          </button>
+          <h3>Bajos <span>4 cuerdas</span></h3>
+          <button data-bass="jazz">
+            <canvas width="640" height="180"></canvas><span>Pink Jazz</span>
+          </button>
+          <button data-bass="precision">
+            <canvas width="640" height="180"></canvas><span>Black P-Bass</span>
+          </button>
+          <button data-bass="rick">
+            <canvas width="640" height="180"></canvas><span>Rickenbacker</span>
+          </button>
+        </div>
+      </aside>
+      <section class="viewer" aria-label="Vista previa">
+        <div class="stageInfo"><i data-icon="vertical"></i>9:16 <span>1080 × 1920</span></div>
+        <button id="mobileGuitar" aria-controls="library" aria-expanded="false">
+          <i data-icon="guitar"></i><span id="selection"></span><i data-icon="down"></i>
+        </button>
+        <button id="expand" title="Pantalla completa" aria-label="Pantalla completa">
+          <i data-icon="expand"></i>
+        </button>
+        <div class="screen">
+          <canvas
+            id="preview"
+            width="1080"
+            height="1920"
+            role="img"
+            aria-label="Video vertical con tablatura sincronizada"
+          ></canvas>
+        </div>
+      </section>
+      <section class="editor" aria-label="Editor">
+        <div class="tabs" role="tablist" aria-label="Editor">
+          <button id="style-tab" role="tab" aria-controls="style-panel" aria-selected="true">
+            <i data-icon="video"></i>Video
+          </button>
+          <button id="song-tab" role="tab" aria-controls="song-panel" aria-selected="false">
+            <i data-icon="wave"></i>Audio
+          </button>
+          <button id="notes-tab" role="tab" aria-controls="notes-panel" aria-selected="false">
+            <i data-icon="notes"></i>Notas
+          </button>
+          <button id="fx-tab" role="tab" aria-controls="fx-panel" aria-selected="false">
+            <i data-icon="pedal"></i>Pedales
+          </button>
+        </div>
+        <div role="tabpanel" id="style-panel" aria-labelledby="style-tab">
+          <fieldset>
+            <legend>Créditos</legend>
+            <div class="fields">
+              <label
+                >Canción<input
+                  id="title"
+                  maxlength="70"
+                  placeholder="Añade un título"
+                  autocomplete="off"
+              /></label>
+              <label
+                >Artista<input id="artist" maxlength="70" placeholder="Nombre" autocomplete="off"
+              /></label>
+            </div>
+            <label class="switch"
+              ><span>Mantener el título visible</span
+              ><input type="checkbox" id="keepTitle" role="switch"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Fondo</legend>
+            <div class="choices" id="themes">
+              <button data-theme="stage"><em></em>Escena</button>
+              <button data-theme="violet"><em></em>Violeta</button>
+              <button data-theme="ocean"><em></em>Océano</button>
+              <button data-theme="amber"><em></em>Ámbar</button>
+              <button data-theme="mono"><em></em>Grafito</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Cámara</legend>
+            <div id="cameras" class="choices segmented">
+              <button data-camera="follow"><i data-icon="focus"></i>Seguir notas</button>
+              <button data-camera="neck"><i data-icon="zoom"></i>Detalle</button>
+              <button data-camera="wide"><i data-icon="wide"></i>General</button>
+            </div>
+            <label class="switch"
+              ><span id="introLabel">Abrir con plano general</span
+              ><input type="checkbox" id="intro" role="switch"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Tablatura</legend>
+            <label class="switch"
+              ><span>Mostrar tablatura animada</span
+              ><input type="checkbox" id="showTab" role="switch"
+            /></label>
+            <label class="switch" id="panelOption"
+              ><span>Oscurecer el fondo de la tablatura</span
+              ><input type="checkbox" id="panel" role="switch"
+            /></label>
+          </fieldset>
+        </div>
+        <div role="tabpanel" id="song-panel" aria-labelledby="song-tab" hidden>
+          <fieldset>
+            <legend>Riff</legend>
+            <div class="fields">
+              <button id="paste" class="upload"><i data-icon="text"></i>Pegar tablatura</button>
+              <button id="importFile" class="upload">
+                <i data-icon="file"></i>Import MIDI or tab
+              </button>
+            </div>
+            <div class="row">
+              <p id="summary"></p>
+              <button id="blank" class="new-riff"><i data-icon="plus"></i>Nuevo riff</button>
+            </div>
+            <div id="presets" class="choices segmented" aria-label="Ejemplos"></div>
+          </fieldset>
+          <div class="fields">
+            <label>Tempo (BPM)<input type="number" min="40" max="240" id="tempo" /></label>
+            <label>Compases<input type="number" min="1" max="128" id="bars" /></label>
+          </div>
+          <fieldset class="audio">
+            <legend>Pista de audio</legend>
+            <label id="bandOption" class="check" hidden
+              ><input type="checkbox" id="band" />Incluir acompañamiento</label
+            >
+            <button id="addAudio" class="upload">
+              <i data-icon="wave"></i><span id="audioLabel">Añadir audio</span>
+            </button>
+            <p id="audioHint">
+              The preview uses the built-in synth. Add a recording to replace it in the video.
+            </p>
+            <div id="waveform" hidden>
+              <div class="wave">
+                <canvas id="wave" width="1000" height="120"></canvas
+                ><input
+                  id="start"
+                  aria-label="Primer pulso"
+                  type="range"
+                  min="0"
+                  step=".001"
+                  value="0"
+                />
+              </div>
+              <div class="row">
+                <label
+                  >Primer pulso (s)<input
+                    type="number"
+                    id="offset"
+                    step="0.001"
+                    min="0"
+                    max="3600" /></label
+                ><button id="removeAudio">Quitar audio</button>
+              </div>
+              <p id="audioStatus"></p>
+              <button class="minor" id="detect"><i data-icon="wave"></i>Detectar notas</button>
+            </div>
+          </fieldset>
+          <button id="toNotes" class="minor">
+            Edit notes on the timeline<i data-icon="next"></i>
+          </button>
+        </div>
+        <div role="tabpanel" id="notes-panel" aria-labelledby="notes-tab" hidden>
+          <div class="row">
+            <div class="barNav">
+              <button aria-label="Compás anterior" id="prev"><i data-icon="back"></i></button
+              ><strong id="barLabel"></strong
+              ><button id="next" aria-label="Compás siguiente"><i data-icon="next"></i></button>
+            </div>
+            <button id="undo" aria-label="Deshacer edición">
+              <i data-icon="undo"></i>Deshacer
+            </button>
+          </div>
+          <div class="roll" id="roll" aria-label="Notas"></div>
+          <p>Elige una celda y ajusta el traste. Cada paso equivale a una semicorchea.</p>
+          <div class="fields">
+            <label
+              >Cuerda<select id="string">
+                <option>G</option>
+                <option>D</option>
+                <option>A</option>
+                <option>E</option>
+              </select></label
+            >
+            <label>Traste<select id="fret"></select></label>
+            <label
+              >Técnica<select id="tech">
+                <option value="">Normal</option>
+                <option value="S">Slap</option>
+                <option value="P">Pop</option>
+              </select></label
+            >
+          </div>
+          <div class="fields">
+            <label>Nota<select id="pitch"></select></label>
+            <label>Duración<select id="hold"></select></label>
+            <label
+              >Bend<select id="bend">
+                <option value="0">Ninguno</option>
+                <option value="0.5">¼ tono</option>
+                <option value="1">½ tono</option>
+                <option value="1.5">¾ tono</option>
+                <option value="2">1 tono</option>
+                <option value="3">1½ tonos</option>
+                <option value="4">2 tonos</option>
+              </select></label
+            >
+          </div>
+          <div id="strumming" class="fields" hidden>
+            <label
+              >Acorde<select id="chord">
+                <option value="">Nota suelta</option>
+              </select></label
+            >
+            <label
+              >Rasgueo<select id="stroke">
+                <option value="down">Abajo ↓</option>
+                <option value="up">Arriba ↑</option>
+                <option value="muteDown">Apagado ↓</option>
+                <option value="muteUp">Apagado ↑</option>
+                <option value="roll">Barrido lento</option>
+              </select></label
+            >
+          </div>
+          <div class="expression">
+            <label class="check"><input type="checkbox" id="release" />Soltar bend</label>
+            <label class="check"><input type="checkbox" id="vibrato" />Vibrato</label>
+            <button id="listen" class="minor"><i data-icon="sound"></i>Escuchar</button>
+          </div>
+          <p id="noteInfo"></p>
+          <div class="row tools">
+            <button id="clear" class="minor"><i data-icon="trash"></i>Borrar</button>
+            <button id="duplicate" class="minor"><i data-icon="copy"></i>Duplicar</button>
+            <button id="addBar" class="minor"><i data-icon="plus"></i>Agregar</button>
+          </div>
+          <div class="row cut">
+            <button id="trim" class="minor">Recortar compases…</button
+            ><button id="removeBar">Borrar compás</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="fx-panel" aria-labelledby="fx-tab" hidden>
+          <fieldset>
+            <legend>Tono de guitarra y bajo</legend>
+            <div class="choices segmented" id="rigs">
+              <button>Clean</button><button>Crunch</button><button>Lead</button
+              ><button>Space</button>
+            </div>
+          </fieldset>
+          <div id="pedals"></div>
+          <div class="row">
+            <button class="minor" id="hearRiff">
+              <i data-icon="play"></i><span>Reproducir</span>
+            </button>
+            <button class="minor" id="wav"><i data-icon="export"></i>Guardar WAV</button>
+          </div>
+          <p id="fxHint">
+            The same tone goes to playback, WAV, and video. Clean turns off all pedals.
+          </p>
+          <label id="synthChoice" class="check" hidden
+            ><input id="synthOnly" type="checkbox" />Usar el sintetizador al reproducir y
+            exportar</label
+          >
+        </div>
+      </section>
+      <section class="transport" aria-label="Reproducción">
+        <div class="player">
+          <div class="counter">
+            <time id="elapsed">0:00</time><span>/</span><time id="length">0:00</time>
+          </div>
+          <div class="controls">
+            <button id="restart" title="Volver al inicio" aria-label="Volver al inicio">
+              <i data-icon="restart"></i>
+            </button>
+            <button id="prevBar" title="Compás anterior" aria-label="Compás anterior">
+              <i data-icon="skip"></i>
+            </button>
+            <button
+              class="gold"
+              id="play"
+              title="Reproducir o pausar (espacio)"
+              aria-label="Reproducir"
+            >
+              <i data-icon="play"></i>
+            </button>
+            <button id="nextBar" title="Compás siguiente" aria-label="Compás siguiente">
+              <i data-icon="skip"></i>
+            </button>
+            <button id="loop" title="Repetir" aria-label="Repetir" aria-pressed="false">
+              <i data-icon="loop"></i>
+            </button>
+          </div>
+          <div class="mixControls">
+            <button id="metre" title="Editar tempo">
+              <i data-icon="tempo"></i><span id="bpm"></span>
+            </button>
+            <button id="mute" title="Silenciar" aria-label="Silenciar">
+              <i data-icon="sound"></i>
+            </button>
+          </div>
+        </div>
+        <div class="strip" id="strip">
+          <canvas id="peaks" aria-hidden="true"></canvas>
+          <div id="needle"></div>
+          <input
+            type="range"
+            id="seek"
+            aria-label="Posición en el video"
+            min="0"
+            max="10"
+            step="0.001"
+            value="0"
+          />
+        </div>
+      </section>
+    </main>
+    <input hidden type="file" id="projectFile" accept=".json,.riff" />
+    <input hidden type="file" id="riffFile" accept=".txt,.tab,.mid,.midi" />
+    <input hidden type="file" id="music" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" />
+    <dialog id="aiDialog">
+      <div class="row">
+        <h2>Crear con IA</h2>
+        <button data-close aria-label="Cerrar"><i data-icon="close"></i></button>
+      </div>
+      <p id="aiHelp">
+        Elige un asistente. Se abrirá su sesión en Terminal. Cuando apruebes el envío del arreglo,
+        podrás revisarlo aquí.
+      </p>
+      <div id="services" class="choices segmented">
+        <button data-provider="codex" aria-pressed="true">ChatGPT · Codex</button
+        ><button data-provider="claude" aria-pressed="false">Claude Code</button>
+      </div>
+      <label for="prompt">Describe tu video</label
+      ><textarea
+        rows="4"
+        id="prompt"
+        maxlength="3000"
+        placeholder="Un riff de funk en Mi menor, 8 compases a 108 BPM, con una Strat roja y rasgueos apagados."
+      ></textarea>
+      <p id="aiStatus" role="status"></p>
+      <button class="gold" id="ask"><i data-icon="spark"></i><span>Abrir Codex</span></button>
+      <div id="aiPreview" hidden>
+        <p></p>
+        <button class="gold" id="useSong">Abrir arreglo en el editor</button>
+      </div>
+      <p id="aiError" role="alert"></p>
+    </dialog>
+    <dialog id="trimDialog">
+      <div class="row">
+        <h2>Recortar compases</h2>
+        <button aria-label="Cerrar" data-close><i data-icon="close"></i></button>
+      </div>
+      <p>Conserva un fragmento. El inicio del audio se ajustará al recorte.</p>
+      <div class="fields">
+        <label>Primer compás<input type="number" id="firstBar" min="1" /></label>
+        <label>Último compás<input type="number" id="lastBar" min="1" /></label>
+      </div>
+      <p id="trimInfo"></p>
+      <button id="applyTrim" class="gold">Conservar selección</button>
+    </dialog>
+    <dialog id="tabDialog">
+      <div class="row">
+        <h2>Pegar tablatura</h2>
+        <button aria-label="Cerrar" data-close><i data-icon="close"></i></button>
+      </div>
+      <p id="tabHint"></p>
+      <textarea
+        id="tabText"
+        spellcheck="false"
+        aria-label="Tablatura"
+        rows="8"
+        placeholder="G|--------9-------|&#10;D|----7-------7---|&#10;A|5---------------|&#10;E|----------------|"
+      ></textarea>
+      <div class="row">
+        <label
+          >Cada columna<select id="resolution">
+            <option value="16">Semicorchea</option>
+            <option value="8">Corchea</option>
+            <option value="4">Negra</option>
+          </select></label
+        >
+        <button id="applyTab" class="gold">Aplicar</button>
+      </div>
+      <p id="tabError" role="alert"></p>
+    </dialog>
+    <dialog id="exportDialog">
+      <div class="row">
+        <h2>Exportar video</h2>
+        <button data-close aria-label="Cerrar"><i data-icon="close"></i></button>
+      </div>
+      <p id="spec"></p>
+      <div id="exportOptions">
+        <label
+          >Resolución<select id="quality">
+            <option value="1920">1080 × 1920 · Full HD</option>
+            <option value="1280">720 × 1280 · HD</option>
+          </select></label
+        >
+        <label class="check"
+          ><input type="checkbox" id="silent" />Sin sonido para añadir música en redes</label
+        >
+        <button id="render" class="gold"><i data-icon="export"></i>Crear video</button>
+      </div>
+      <div id="busy" hidden>
+        <progress id="progress" max="1" value="0"></progress>
+        <div class="row">
+          <span id="percent" role="status"></span><button data-close>Cancelar</button>
+        </div>
+      </div>
+      <div id="ready" hidden>
+        <video id="result" playsinline controls></video
+        ><a class="gold" id="download" download>Descargar video</a>
+      </div>
+      <p id="videoError" role="alert"></p>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>
