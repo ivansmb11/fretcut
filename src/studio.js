@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const icons = {
+    find: 'M20 20l-4-4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
     spark: 'M10 3c0 6-2 8-8 9 6 1 8 3 8 9 1-6 3-8 9-9-6-1-8-3-9-9zM19 2v6m-3-3h6',
     edit: 'm4 16 12-12 4 4L8 20l-5 1z M14 6l4 4',
     down: 'm6 10 6 6 6-6',
@@ -58,6 +59,9 @@
     muted = false,
     initial = true;
   let audio = null,
+    recording = null,
+    expectedFile = '',
+    version = 0,
     filename = '',
     pcm = null,
     undo = [],
@@ -365,6 +369,7 @@
   };
   document.addEventListener('keydown', (e) => {
     if (
+      $('studio').hidden ||
       e.code !== 'Space' ||
       e.target.matches('button, input, textarea, select, a') ||
       document.querySelector('dialog[open]')
@@ -762,6 +767,7 @@
       $(button).disabled = true;
       try {
         await handler(file);
+        library.persist();
       } catch (e) {
         toast(e.message || 'No se pudo leer el archivo.');
       } finally {
@@ -771,10 +777,12 @@
   }
   fileInput('importFile', 'riffFile', async (file) => {
     if (file.size > 8e6) throw Error('Elige un archivo MIDI o TAB de menos de 8 MB.');
+    const opened = version;
     const title = file.name.replace(/\.[^.]+$/, '').slice(0, 70);
     const m = /\.midi?$/i.test(file.name)
       ? RiffImport.midi(await file.arrayBuffer(), project.bass)
       : { steps: Score.parseTab(await file.text(), 16, project.bass) };
+    if (opened !== version) return;
     replaceRiff(m.steps, m.tempo, title);
     toast(m.message || 'Riff importado. Puedes ajustar las notas y el tempo.');
   });
@@ -819,7 +827,19 @@
   $('start').oninput = () => setOffset(+$('start').value);
   fileInput('addAudio', 'music', async (file) => {
     if (file.size > 160e6) throw Error('Elige un audio de menos de 160 MB.');
-    const decoded = await Sound.context().decodeAudioData(await file.arrayBuffer());
+    const opened = version;
+    const bytes = await file.arrayBuffer();
+    const decoded = await Sound.context().decodeAudioData(bytes.slice(0));
+    if (opened !== version) return;
+    attachAudio(decoded, bytes, file.name);
+    setOffset(project.offset);
+    showSong();
+  });
+  function attachAudio(decoded, bytes, name) {
+    recording = bytes;
+    expectedFile = name;
+    filename = name;
+    audio = decoded;
     const samples = decoded.getChannelData(0);
     peaks = Array.from({ length: 250 }, (_, i) => {
       let peak = 0;
@@ -832,11 +852,7 @@
       return clamp(peak * 59, 1, 59);
     });
     $('synthOnly').checked = false;
-    audio = decoded;
-    filename = file.name;
-    setOffset(project.offset);
-    showSong();
-  });
+  }
   $('detect').onclick = () => {
     try {
       const steps = RiffImport.detect(
@@ -856,6 +872,8 @@
   $('removeAudio').onclick = () => {
     pause();
     audio = null;
+    recording = null;
+    expectedFile = '';
     filename = '';
     project.offset = 0;
     refresh(true);
@@ -875,7 +893,7 @@
   }
   $('save').onclick = () => {
     download(
-      new Blob([JSON.stringify({ ...project, audioFile: filename }, null, 2)], {
+      new Blob([JSON.stringify({ ...project, audioFile: expectedFile }, null, 2)], {
         type: 'application/json',
       }),
       slug() + '.riff.json',
@@ -884,19 +902,9 @@
   };
   fileInput('open', 'projectFile', async (file) => {
     if (file.size > 2e6) throw Error('Elige un proyecto de Fretcut de menos de 2 MB.');
-    const data = JSON.parse(await file.text()),
-      next = Score.validate(data);
-    pause();
-    project = next;
-    audio = null;
-    filename = '';
-    undo = [];
-    showStyle();
-    refresh(true);
-    if (data.audioFile) {
-      changeTab('song');
-      toast('Vuelve a adjuntar ' + data.audioFile + ' para usar tu grabación.');
-    } else toast('Proyecto abierto.');
+    const data = JSON.parse(await file.text());
+    Score.validate(data);
+    await library.switchTo(data);
   });
   document
     .querySelectorAll('[data-close]')
@@ -966,17 +974,42 @@
       if (controller === operation) controller = null;
     }
   };
-  connectDesktop((next) => {
+  const stopEditing = () => {
     pause();
-    project = next;
-    audio = null;
-    filename = '';
-    undo = [];
-    showStyle();
-    refresh(true);
-    changeTab('style');
-  }, toast);
-  showStyle();
-  refresh(true);
-  document.fonts.ready.then(draw);
+    Sound.stopPreview();
+  };
+  const library = projectLibrary({
+    icon,
+    toast,
+    pause: stopEditing,
+    embedded: embedded ? project : null,
+    snapshot: () => ({
+      song: project,
+      recording,
+      audioName: expectedFile,
+      synthOnly: $('synthOnly').checked,
+    }),
+    restore(next, nextTab, { decoded, bytes, name, synthOnly }) {
+      version++;
+      project = next;
+      undo = [];
+      audio = null;
+      recording = null;
+      filename = '';
+      expectedFile = typeof name === 'string' ? name : '';
+      if (decoded) attachAudio(decoded, bytes, name);
+      $('synthOnly').checked = synthOnly;
+      if (looping) $('loop').click();
+      changeTab('style');
+      showStyle();
+      refresh(true);
+      changeTab(nextTab);
+      if (expectedFile && !decoded)
+        toast('Vuelve a adjuntar ' + expectedFile + ' para usar tu grabación.');
+    },
+  });
+  connectDesktop((next) => library.switchTo(next), toast, stopEditing);
+  document.fonts.ready.then(() => {
+    if (!$('studio').hidden) draw();
+  });
 })();
