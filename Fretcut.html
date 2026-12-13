@@ -1404,7 +1404,358 @@ p:empty {
     scroll-behavior: auto !important;
   }
 }
+
+/* Project library */
+#projects {
+  font-size: 13px;
+  color: #d6d4de;
+  background: #27272d;
+  padding: 0 11px;
+  border: 1px solid #37373e;
+}
+#projects:hover {
+  background: #34343d;
+}
+#localState {
+  color: #aeabb7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#localState[data-state='error'],
+#removeProject {
+  color: #ffad93;
+}
+body.browsing header nav {
+  margin-left: auto;
+}
+body.browsing #projectTitle,
+body.browsing #projects,
+body.browsing #save,
+body.browsing #export,
+body.browsing #localState {
+  display: none;
+}
+#home {
+  overflow: auto;
+  min-height: 0;
+  background: radial-gradient(ellipse at 72% -20%, #30283a55, transparent 63%), #141417;
+}
+.shelf {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 76px) clamp(24px, 5vw, 70px);
+}
+.shelfHead,
+.shelfDivider,
+.cardFoot,
+#searchBox,
+.cardMain,
+.sample,
+#accountRow {
+  display: flex;
+  align-items: center;
+}
+.shelfHead {
+  gap: 22px;
+  justify-content: space-between;
+  margin-bottom: 31px;
+}
+.shelf h1 {
+  margin: 0 0 5px;
+  letter-spacing: -1.4px;
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.2;
+  font-weight: 770;
+  outline: none;
+}
+#storageHint,
+.shelfDivider span,
+#noMatch {
+  color: var(--muted);
+  font-size: 13px;
+}
+#searchBox {
+  width: min(300px, 34vw);
+  background: var(--input);
+  border: 1px solid #38383f;
+  border-radius: 12px;
+  padding: 0 12px;
+  gap: 9px;
+  margin: 0;
+}
+#searchBox input {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  min-width: 0;
+  height: 42px;
+}
+#searchBox:focus-within {
+  border-color: var(--wave);
+}
+.cards,
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.projectCard,
+.startCard,
+.sample {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #202025;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.projectCard:hover,
+.sample:hover,
+.startCard:hover {
+  border-color: #665860;
+  transform: translateY(-2px);
+}
+.projectCard:focus-within {
+  border-color: var(--wave);
+}
+.cardMain {
+  padding: 0;
+  align-items: stretch;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  gap: 0;
+}
+.cardMain canvas,
+.sample canvas {
+  display: block;
+  min-width: 0;
+}
+.cardMain canvas {
+  width: 100%;
+  aspect-ratio: 2.2/1;
+  object-fit: cover;
+}
+.cardCaption {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.cardMain .cardCaption {
+  padding: 16px 18px 9px;
+}
+.cardCaption strong,
+.cardCaption span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardCaption strong {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.cardCaption span,
+.cardFoot {
+  color: #aba9b6;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cardFoot {
+  justify-content: space-between;
+  padding: 0 10px 9px 18px;
+}
+.cardFoot button {
+  min-height: 30px;
+  padding: 0 8px;
+}
+.cardFoot button i {
+  width: 16px;
+}
+.startCard {
+  min-height: 226px;
+  flex-direction: column;
+  background: #1d1c21;
+  border: 1px dashed #47444e;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 16px;
+}
+.startCard i {
+  width: 54px;
+  height: 54px;
+  background: #362924;
+  padding: 14px;
+  border-radius: 50%;
+}
+.startCard small {
+  color: #b4aeb4;
+  font-size: 13px;
+  font-weight: 500;
+}
+.shelfDivider {
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin: 42px 0 17px;
+}
+.shelfDivider h2 {
+  font-size: 19px;
+}
+.sample {
+  padding: 0;
+  gap: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  padding-right: 14px;
+}
+.sample canvas {
+  width: 34%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+}
+.sample .cardCaption strong {
+  font-size: 15px;
+}
+#newForm .gold {
+  width: 100%;
+  margin-top: 22px;
+}
+#newForm label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+#services {
+  margin: 18px 0 13px;
+}
+#accountRow {
+  gap: 8px;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #161619;
+  font-size: 13px;
+}
+#accountState:before {
+  content: '';
+  display: inline-block;
+  vertical-align: 1px;
+  margin-right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a8693;
+}
+#accountState[data-state='connected']:before {
+  background: #72dfb1;
+  box-shadow: 0 0 9px #56cc9488;
+}
+#authAction {
+  color: var(--wave);
+  min-height: 28px;
+  padding: 0 6px;
+  white-space: normal;
+}
+#cancelAI {
+  width: 100%;
+  margin-top: 6px;
+}
+#aiHelp {
+  color: #b4b2be;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#aiDialog.busy #aiStatus:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #8479aa;
+  border-top-color: white;
+  border-radius: 50%;
+  margin-right: 9px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1220px) {
+  #localState:not([data-state='error']) {
+    display: none;
+  }
+  #projects span {
+    display: none;
+  }
+  header {
+    gap: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .cards,
+  .samples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shelfHead {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #searchBox {
+    width: 100%;
+  }
+  .shelf {
+    padding: 26px 18px;
+  }
+  #localState,
+  #save span {
+    display: none;
+  }
+  #projects {
+    padding: 0 8px;
+  }
+  .shelfDivider {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+}
+@media (max-width: 585px) {
+  .cards,
+  .samples {
+    grid-template-columns: 1fr;
+  }
+  .startCard {
+    min-height: 165px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  #createProject {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  header {
+    gap: 4px;
+  }
+  #home {
+    overflow: visible;
+  }
+  .sample canvas {
+    aspect-ratio: 1.3;
+  }
+}
 </style>
+    
     
     
     
@@ -1422,9 +1773,17 @@ p:empty {
   <body>
     <header>
       <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHRpdGxlPkZyZXRjdXQ8L3RpdGxlPgogIDxwYXRoIGZpbGw9IiNmZjk2NmQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTUgOEMxMCAyIDMzIDEgNDEgN2M3IDUgMyAxNy0zIDI2LTUgNy0xMCAxMi0xNCAxMlMxMyAzOCA4IDI5QzQgMjEgMSAxMyA1IDhabTE0LjUgNS43djE1LjZjMCAxLjMgMS4zIDEuOCAyLjQgMS4xNWwxMi4zLTcuNjdjMS4xNS0uNzEgMS4xNS0xLjg1IDAtMi41NkwyMS45IDEyLjU1Yy0xLjEtLjY1LTIuNC0uMTUtMi40IDEuMTVaIi8+CiAgPHBhdGggc3Ryb2tlPSIjMTcxNzFhIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMyAxN2gxMU01IDIyaDltLTcgNWg3Ii8+Cjwvc3ZnPgo=" alt="" width="37" height="37" />Fretcut</div>
+      <button
+        id="projects"
+        title="Cerrar proyecto y volver a Mis proyectos (⌘W)"
+        aria-label="Mis proyectos"
+      >
+        <i data-icon="grid"></i><span>Proyectos</span>
+      </button>
       <button id="projectTitle" title="Editar el título" aria-label="Editar el título">
         <span id="projectName"></span><i data-icon="edit"></i>
       </button>
+      <span id="localState" role="status"></span>
       <nav aria-label="Proyecto">
         <button id="compose" title="Crear con IA" aria-label="Crear con IA">
           <i data-icon="spark"></i><span>Crear con IA</span>
@@ -1432,7 +1791,10 @@ p:empty {
         <button id="open" title="Abrir proyecto" aria-label="Abrir proyecto">
           <i data-icon="folder"></i><span>Abrir</span>
         </button>
-        <button id="save" title="Guardar proyecto" aria-label="Guardar proyecto">
+        <button id="createProject" class="gold" hidden>
+          <i data-icon="plus"></i>Nuevo proyecto
+        </button>
+        <button id="save" title="Guardar una copia (.riff.json)" aria-label="Guardar una copia">
           <i data-icon="save"></i><span>Guardar</span>
         </button>
         <button id="export" class="gold">
@@ -1440,7 +1802,32 @@ p:empty {
         </button>
       </nav>
     </header>
-    <main>
+    <section id="home" aria-labelledby="homeTitle" hidden>
+      <div class="shelf">
+        <div class="shelfHead">
+          <div>
+            <h1 id="homeTitle" tabindex="-1">Mis proyectos</h1>
+            <p id="storageHint">Tus cambios se guardan automáticamente en este dispositivo.</p>
+          </div>
+          <label id="searchBox"
+            ><i data-icon="find"></i
+            ><input
+              type="search"
+              id="projectSearch"
+              placeholder="Buscar canción o artista"
+              aria-label="Buscar canción o artista"
+          /></label>
+        </div>
+        <div id="recent" class="cards"></div>
+        <p id="noMatch" hidden>No hay proyectos con ese nombre.</p>
+        <div class="shelfDivider">
+          <h2>Inspiración</h2>
+          <span>Abre una copia para editarla</span>
+        </div>
+        <div id="examples" class="samples"></div>
+      </div>
+    </section>
+    <main id="studio">
       <aside id="library" aria-label="Instrumentos">
         <div class="libraryHead">
           <h2>Instrumentos</h2>
@@ -1771,19 +2158,54 @@ p:empty {
     <input hidden type="file" id="projectFile" accept=".json,.riff" />
     <input hidden type="file" id="riffFile" accept=".txt,.tab,.mid,.midi" />
     <input hidden type="file" id="music" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" />
+    <dialog id="newDialog" aria-labelledby="newHeading">
+      <form id="newForm">
+        <div class="row">
+          <h2 id="newHeading">Nuevo proyecto</h2>
+          <button type="button" data-close aria-label="Cerrar"><i data-icon="close"></i></button>
+        </div>
+        <label
+          >Nombre de la canción<input
+            id="newName"
+            maxlength="70"
+            placeholder="Sin título"
+            autocomplete="off"
+            autofocus
+        /></label>
+        <label>Instrumento<select id="newKind"></select></label>
+        <div class="fields">
+          <label
+            >Tempo (BPM)<input id="newTempo" type="number" value="110" min="40" max="240" required
+          /></label>
+          <label
+            >Compases<input id="newBars" type="number" value="8" min="1" max="128" required
+          /></label>
+        </div>
+        <button type="submit" class="gold">Crear proyecto</button>
+      </form>
+    </dialog>
+    <dialog id="removeDialog">
+      <h2>Quitar de Mis proyectos</h2>
+      <p id="removeInfo"></p>
+      <div class="row">
+        <button data-close autofocus>Cancelar</button
+        ><button id="removeProject">Quitar de este dispositivo</button>
+      </div>
+    </dialog>
     <dialog id="aiDialog">
       <div class="row">
         <h2>Crear con IA</h2>
         <button data-close aria-label="Cerrar"><i data-icon="close"></i></button>
       </div>
-      <p id="aiHelp">
-        Elige un asistente. Se abrirá su sesión en Terminal. Cuando apruebes el envío del arreglo,
-        podrás revisarlo aquí.
-      </p>
       <div id="services" class="choices segmented">
-        <button data-provider="codex" aria-pressed="true">ChatGPT · Codex</button
+        <button data-provider="codex" aria-pressed="true">ChatGPT</button
         ><button data-provider="claude" aria-pressed="false">Claude Code</button>
       </div>
+      <div id="accountRow">
+        <span id="accountState" role="status">Comprobando sesión…</span
+        ><button id="authAction" type="button" hidden>Conectar</button>
+      </div>
+      <p id="aiHelp"></p>
       <label for="prompt">Describe tu video</label
       ><textarea
         rows="4"
@@ -1792,10 +2214,11 @@ p:empty {
         placeholder="Un riff de funk en Mi menor, 8 compases a 108 BPM, con una Strat roja y rasgueos apagados."
       ></textarea>
       <p id="aiStatus" role="status"></p>
-      <button class="gold" id="ask"><i data-icon="spark"></i><span>Abrir Codex</span></button>
+      <button class="gold" id="ask"><i data-icon="spark"></i><span>Generar arreglo</span></button>
+      <button id="cancelAI" hidden>Cancelar generación</button>
       <div id="aiPreview" hidden>
         <p></p>
-        <button class="gold" id="useSong">Abrir arreglo en el editor</button>
+        <button class="gold" id="useSong">Abrir como proyecto nuevo</button>
       </div>
       <p id="aiError" role="alert"></p>
     </dialog>
@@ -6526,7 +6949,7 @@ function projectFromDraft(score, draft) {
     intro: false,
   });
 }
-function connectDesktop(open, toast) {
+function connectDesktop(open, toast, pause) {
   const $ = (id) => document.getElementById(id);
   if (!nativeBridge) {
     $('compose').hidden = true;
@@ -6536,47 +6959,132 @@ function connectDesktop(open, toast) {
     prompt = $('prompt'),
     status = $('aiStatus'),
     error = $('aiError');
+  const providers = Array.from($('services').children);
+  const send = (action, extra = {}) => nativeBridge.postMessage({ action, ...extra });
   let provider = 'codex',
+    account = '',
     session = '',
+    timer,
     draft = null,
-    timer;
-  const message = (action, data = {}) => nativeBridge.postMessage({ action, ...data });
-  const fail = (e) => (error.textContent = e.message || String(e));
-  $('compose').onclick = () => {
-    dialog.showModal();
-    prompt.focus();
-    if (session) poll(session);
+    busy = '',
+    canceled = false;
+  const label = {
+    connected: 'ChatGPT conectado con Codex',
+    signedOut: 'Sesión de ChatGPT pendiente',
+    missing: 'Codex no está instalado',
+    other: 'Codex usa otro método de acceso',
+    failed: 'No se pudo verificar la sesión',
   };
-  $('services')
-    .querySelectorAll('button')
-    .forEach(
-      (b) =>
-        (b.onclick = () => {
-          provider = b.dataset.provider;
-          for (const item of $('services').children) item.setAttribute('aria-pressed', item === b);
-          $('ask').querySelector('span').textContent =
-            provider === 'codex' ? 'Abrir Codex' : 'Abrir Claude Code';
-        }),
-    );
+  function update() {
+    const chat = provider === 'codex';
+    dialog.classList.toggle('busy', !!busy);
+    for (const item of providers) {
+      item.setAttribute('aria-pressed', item.dataset.provider === provider);
+      item.disabled = !!busy;
+    }
+    $('accountRow').hidden = !chat;
+    $('accountState').textContent = label[account] || 'Comprobando sesión…';
+    $('accountState').dataset.state = account;
+    $('authAction').hidden = !!busy || account === 'connected';
+    $('authAction').textContent =
+      account === 'signedOut' ? 'Conectar ChatGPT' : 'Volver a comprobar';
+    $('aiHelp').textContent = !chat
+      ? 'Claude Code se abrirá en Terminal. Autoriza create_riff para recibir aquí el arreglo.'
+      : account === 'missing'
+        ? 'Instala Codex e inicia sesión con ChatGPT para usar tu suscripción.'
+        : account === 'other'
+          ? 'Selecciona tu cuenta de ChatGPT en Codex y vuelve a comprobarla.'
+          : account === 'signedOut'
+            ? 'Inicia sesión una vez en el navegador. Codex gestionará el acceso en esta Mac.'
+            : 'Se enviará solo tu descripción. El arreglo se creará aquí con tu suscripción de ChatGPT y contará para su límite de uso.';
+    $('ask').querySelector('span').textContent = chat ? 'Generar arreglo' : 'Abrir Claude Code';
+    $('ask').disabled = !!busy || (chat && account !== 'connected');
+    $('cancelAI').hidden = !busy || busy === 'account' || busy === 'compose';
+    $('cancelAI').textContent = busy === 'loginChat' ? 'Cancelar conexión' : 'Cancelar generación';
+    $('aiPreview').hidden = !draft;
+    prompt.disabled = !!busy;
+  }
+  const fail = (e) => {
+    error.textContent = e.message || String(e);
+  };
+  async function check() {
+    if (busy || provider !== 'codex') return;
+    busy = 'account';
+    account = '';
+    error.textContent = '';
+    update();
+    try {
+      account = await send('account');
+    } catch (e) {
+      account = 'failed';
+      fail(e);
+    } finally {
+      busy = '';
+      update();
+      if (dialog.open && account === 'connected') prompt.focus();
+    }
+  }
+  $('authAction').onclick = async () => {
+    if (account !== 'signedOut') return check();
+    canceled = false;
+    busy = 'loginChat';
+    status.textContent = 'Termina el inicio de sesión en tu navegador.';
+    error.textContent = '';
+    update();
+    try {
+      await send(busy);
+      status.textContent = '';
+      busy = '';
+      await check();
+    } catch (e) {
+      if (!canceled) fail(e);
+      status.textContent = '';
+    } finally {
+      busy = '';
+      update();
+    }
+  };
+  $('compose').onclick = () => {
+    pause();
+    dialog.showModal();
+    if (!busy) prompt.focus();
+    if (session && provider === 'claude') poll(session);
+    else if (!draft) check();
+  };
+  for (const item of providers)
+    item.onclick = () => {
+      if (busy || provider === item.dataset.provider) return;
+      provider = item.dataset.provider;
+      status.textContent = '';
+      error.textContent = '';
+      draft = null;
+      clearTimeout(timer);
+      update();
+      if (provider === 'codex') check();
+      else if (session) poll(session);
+    };
+  function preview(data) {
+    draft = projectFromDraft(Score, data);
+    $('aiPreview').querySelector('p').textContent =
+      (draft.title || 'Sin título') +
+      ' · ' +
+      draft.tempo +
+      ' BPM · ' +
+      draft.steps.length / 16 +
+      ' compases';
+    status.textContent = 'Arreglo listo';
+    error.textContent = '';
+    update();
+  }
   async function poll(id) {
     clearTimeout(timer);
-    if (!dialog.open || id !== session) return;
+    if (!dialog.open || id !== session || provider !== 'claude') return;
     try {
-      const data = await message('poll', { id });
-      if (id !== session) return;
+      const data = await send('poll', { id });
+      if (id !== session || provider !== 'claude') return;
       if (data) {
-        draft = projectFromDraft(Score, data);
-        $('aiPreview').querySelector('p').textContent =
-          draft.title +
-          ' · ' +
-          draft.tempo +
-          ' BPM · ' +
-          draft.steps.length / 16 +
-          ' compases. Al abrirlo sustituirás el proyecto actual.';
-        $('aiPreview').hidden = false;
-        status.textContent = 'Arreglo recibido';
-        error.textContent = '';
         session = '';
+        preview(data);
         return;
       }
     } catch (e) {
@@ -6585,44 +7093,447 @@ function connectDesktop(open, toast) {
     if (id === session) timer = setTimeout(() => poll(id), 1100);
   }
   dialog.onclose = () => clearTimeout(timer);
+  $('cancelAI').onclick = async () => {
+    canceled = true;
+    try {
+      await send('cancelChat');
+    } catch (e) {
+      fail(e);
+    }
+  };
   $('ask').onclick = async () => {
-    error.textContent = '';
-    if (!prompt.value.trim()) {
+    const text = prompt.value.trim();
+    if (!text) {
       prompt.focus();
       fail('Describe la música que quieres crear.');
       return;
     }
-    $('ask').disabled = true;
-    $('aiPreview').hidden = true;
-    status.textContent = '';
+    if (busy) return;
+    error.textContent = '';
+    draft = null;
+    canceled = false;
+    const chat = provider === 'codex';
+    if (chat) {
+      await check();
+      if (account !== 'connected' || !dialog.open || provider !== 'codex') return;
+    }
+    busy = chat ? 'generate' : 'compose';
+    status.textContent = chat ? 'Generando el arreglo con ChatGPT…' : 'Abriendo Claude Code…';
+    update();
     try {
-      session = await message('compose', { provider, prompt: prompt.value.trim() });
-      status.textContent =
-        'En Terminal, revisa la petición y autoriza create_riff. Puedes cerrar este diálogo y volver después.';
-      poll(session);
+      const value = await send(busy, { provider, prompt: text });
+      if (chat) {
+        if (!canceled) {
+          preview(value);
+          if (!dialog.open) toast('Tu arreglo está listo en Crear con IA.');
+        }
+      } else {
+        session = value;
+        status.textContent = 'Esperando el arreglo de Claude Code…';
+        poll(session);
+      }
     } catch (e) {
-      fail(e);
+      if (!canceled) fail(e);
+      status.textContent = '';
     } finally {
-      $('ask').disabled = false;
+      busy = '';
+      if (canceled) status.textContent = 'Solicitud cancelada.';
+      update();
     }
   };
-  $('useSong').onclick = () => {
-    if (draft) {
-      open(draft);
-      dialog.close();
-      $('aiPreview').hidden = true;
-      draft = null;
-      toast('Arreglo abierto.');
+  $('useSong').onclick = async () => {
+    if (!draft) return;
+    $('useSong').disabled = true;
+    try {
+      if (await open(draft)) {
+        dialog.close();
+        draft = null;
+        status.textContent = '';
+        prompt.value = '';
+        update();
+        toast('Proyecto creado.');
+      }
+    } finally {
+      $('useSong').disabled = false;
     }
   };
+  update();
 }
 if (typeof module !== 'undefined') module.exports = projectFromDraft;
+
+</script>
+<script>
+// Project IDs identify local copies. Opening a .riff.json never writes back to
+// the imported file. Keep recordings in their own store to avoid copying large
+// audio buffers on every edit.
+function projectStore(factory) {
+  const ready = new Promise((resolve, reject) => {
+    const req = (factory ?? globalThis.indexedDB).open('fretcut-studio', 1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore('songs', { keyPath: 'id' });
+      req.result.createObjectStore('recordings');
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onblocked = req.onerror = () => reject(Error('Almacenamiento local no disponible.'));
+  });
+  async function transact(mode, run) {
+    const db = await ready;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(['songs', 'recordings'], mode);
+      const req = run(tx.objectStore('songs'), tx.objectStore('recordings'));
+      tx.oncomplete = () => resolve(req?.result);
+      tx.onabort = () => reject(tx.error || Error('Error de almacenamiento.'));
+    });
+  }
+  return {
+    list: () => transact('readonly', (s) => s.getAll()),
+    audio: (id) => transact('readonly', (_, a) => a.get(id)),
+    write: (row, recording) =>
+      transact('readwrite', (s, a) => {
+        if (recording === null) a.delete(row.id);
+        else if (recording !== undefined) a.put(recording, row.id);
+        return s.put(row);
+      }),
+    remove: (id) =>
+      transact('readwrite', (s, a) => {
+        a.delete(id);
+        return s.delete(id);
+      }),
+  };
+}
+
+function blankProject(score, { name, instrument, bpm, bars }) {
+  return score.validate({
+    ...score.preset(3),
+    title: name.trim() || 'Sin título',
+    artist: '',
+    bass: instrument,
+    pedals: { ...score.clean },
+    tempo: bpm,
+    theme: 'stage',
+    intro: false,
+    steps: Array(16 * bars).fill(null),
+  });
+}
+function filterProjects(rows, query) {
+  const fold = (s) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  return rows
+    .filter(({ song }) => fold(song.title + ' ' + song.artist).includes(fold(query)))
+    .sort((a, b) => b.updated - a.updated);
+}
+function projectLibrary({ icon, pause, snapshot, restore, toast, embedded }) {
+  const $ = (id) => document.getElementById(id);
+  const vault = projectStore();
+  const rows = new Map(),
+    sessionAudio = new Map();
+  let current = null,
+    saving = Promise.resolve(),
+    previous = '',
+    previousAudio = null,
+    busy = false,
+    temporary = false,
+    removeId;
+  let sequence = 0;
+  const names = new Map(
+    Array.from(document.querySelectorAll('[data-bass]'), (b) => [
+      b.dataset.bass,
+      b.querySelector('span').textContent,
+    ]),
+  );
+  $('newKind').replaceChildren(...Array.from(names, ([value, label]) => new Option(label, value)));
+  function state(text, bad = false) {
+    $('localState').textContent = text;
+    $('localState').dataset.state = bad ? 'error' : 'ok';
+  }
+  function memoryOnly() {
+    temporary = true;
+    $('storageHint').textContent =
+      'El almacenamiento está bloqueado. Guarda una copia de cada proyecto antes de salir de Fretcut.';
+    state('Solo en memoria', true);
+  }
+  const ready = vault
+    .list()
+    .then((data) => {
+      for (const row of data) {
+        try {
+          row.song = Score.validate(row.song);
+          rows.set(row.id, row);
+        } catch {
+          /* preserve unreadable entries on disk */
+        }
+      }
+    })
+    .catch(memoryOnly);
+
+  function save(force = false) {
+    if (!current) return saving;
+    const { song, recording, audioName, synthOnly } = snapshot();
+    const json = JSON.stringify({ song, audioName, synthOnly });
+    if (!force && previous === json && previousAudio === recording) return saving;
+    const update = previousAudio !== recording;
+    const row = { ...JSON.parse(json), id: current, updated: Date.now() };
+    const serial = ++sequence;
+    previous = json;
+    previousAudio = recording;
+    rows.set(row.id, row);
+    if (temporary) {
+      if (update) sessionAudio.set(row.id, recording);
+      state('Solo en memoria', true);
+      return saving;
+    }
+    state('Guardando…');
+    const write = (bytes) => vault.write(row, bytes);
+    // If the previous transaction failed, retry the audio as well as the
+    // score so that a later title edit cannot hide a failed attachment.
+    saving = saving
+      .then(
+        () => write(update ? recording : undefined),
+        () => write(recording),
+      )
+      .then(() => {
+        if (serial === sequence) state('Guardado local');
+      })
+      .catch(() => {
+        if (serial === sequence) {
+          previous = '';
+          previousAudio = null;
+          state('Error al guardar', true);
+        }
+        throw Error(
+          'No se pudo guardar el borrador. Guarda una copia o libera espacio antes de cambiar de canción.',
+        );
+      });
+    return saving;
+  }
+  const persist = () => {
+    if (current && !busy) save().catch((e) => toast(e.message));
+  };
+  // An event may also be a transport click. The snapshot check skips unchanged projects.
+  for (const event of ['click', 'input', 'change']) document.addEventListener(event, persist);
+  window.addEventListener('pagehide', persist);
+  function showHome(on) {
+    document.body.classList.toggle('browsing', on);
+    $('home').hidden = !on;
+    $('studio').hidden = on;
+    $('createProject').hidden = !on;
+    $('library').classList.remove('open');
+    $('mobileGuitar').setAttribute('aria-expanded', 'false');
+    if (on) {
+      $('projectSearch').value = '';
+      paintRecent();
+      $('homeTitle').focus();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  async function switchTo(next, id = null, tab = 'style') {
+    if (busy) return false;
+    busy = true;
+    pause();
+    try {
+      await ready;
+      await save();
+      if (!next) {
+        current = null;
+        previous = '';
+        previousAudio = null;
+        showHome(true);
+        return true;
+      }
+      const row = id ? rows.get(id) : null;
+      const bytes = row?.audioName
+        ? temporary
+          ? sessionAudio.get(id)
+          : await vault.audio(id)
+        : null;
+      const data = Score.validate(next);
+      const decoded = bytes ? await Sound.context().decodeAudioData(bytes.slice(0)) : null;
+      current = id || crypto.randomUUID();
+      previous = '';
+      previousAudio = bytes || null;
+      showHome(false);
+      restore(data, tab, {
+        decoded,
+        bytes,
+        name: row?.audioName || next.audioFile || '',
+        synthOnly: row?.synthOnly || false,
+      });
+      await save(true);
+      return true;
+    } catch (e) {
+      toast(e.message || 'No se pudo abrir la canción.');
+      return false;
+    } finally {
+      busy = false;
+    }
+  }
+
+  function node(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+  function glyph(key) {
+    const el = node('i');
+    icon(el, key);
+    return el;
+  }
+  function cover(song, sample) {
+    const canvas = node('canvas');
+    canvas.width = sample ? 330 : 660;
+    canvas.height = 300;
+    const ctx = canvas.getContext('2d');
+    const colors = Reel.backdrop[song.theme];
+    const fill = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(sample ? -0.48 : -0.19);
+    const w = sample ? 462 : 674;
+    const guitar = node('canvas');
+    guitar.width = 640;
+    guitar.height = 180;
+    Reel.thumbnail(guitar.getContext('2d'), song.bass);
+    ctx.drawImage(guitar, sample ? -315 : -w / 2, (-w * 90) / 640, w, (w * 180) / 640);
+    ctx.restore();
+    canvas.setAttribute('aria-hidden', 'true');
+    return canvas;
+  }
+  function card(song, id) {
+    const sample = !id;
+    const button = node('button', sample ? 'sample' : 'cardMain');
+    const caption = node('div', 'cardCaption');
+    const title = song.title || 'Sin título';
+    caption.append(
+      node('strong', '', title),
+      node(
+        'span',
+        '',
+        [sample ? '' : song.artist, names.get(song.bass), song.tempo + ' BPM']
+          .filter(Boolean)
+          .join(' · '),
+      ),
+    );
+    button.append(cover(song, sample), caption);
+    button.onclick = () => switchTo(song, id);
+    if (sample) return button;
+    const tile = node('article', 'projectCard');
+    const footer = node('div', 'cardFoot');
+    const date = new Date(rows.get(id).updated);
+    const when = date.toLocaleString('es-MX', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    const del = node('button');
+    del.title = 'Quitar de Mis proyectos';
+    del.setAttribute('aria-label', 'Quitar ' + title);
+    del.append(glyph('trash'));
+    del.onclick = () => {
+      removeId = id;
+      $('removeInfo').textContent =
+        'Se eliminará la copia local de «' +
+        title +
+        '» y su audio guardado. Los archivos que exportaste se conservarán.';
+      $('removeDialog').showModal();
+    };
+    footer.append(
+      node('span', '', when + ' · ' + Math.round(Score.timeline(song).duration) + ' s'),
+      del,
+    );
+    tile.append(button, footer);
+    return tile;
+  }
+  function begin() {
+    pause();
+    $('newForm').reset();
+    $('newDialog').showModal();
+    $('newName').focus();
+  }
+  function paintRecent() {
+    const query = $('projectSearch').value;
+    const results = filterProjects([...rows.values()], query);
+    const list = $('recent');
+    list.replaceChildren();
+    for (const row of results) list.append(card(row.song, row.id));
+    $('noMatch').hidden = !query.trim() || !!results.length;
+    if (!query.trim()) {
+      const add = node('button', 'startCard');
+      add.append(
+        glyph('plus'),
+        node('span', '', 'Nuevo proyecto'),
+        node('small', '', 'Elige instrumento, tempo y compases'),
+      );
+      add.onclick = begin;
+      list.append(add);
+    }
+  }
+  $('projectSearch').oninput = paintRecent;
+  $('removeProject').onclick = async () => {
+    const id = removeId;
+    try {
+      if (!temporary) await vault.remove(id);
+      sessionAudio.delete(id);
+      rows.delete(id);
+      paintRecent();
+      $('removeDialog').close();
+    } catch {
+      toast('No se pudo quitar el proyecto.');
+    }
+  };
+  $('newForm').onsubmit = (e) => {
+    e.preventDefault();
+    const song = blankProject(Score, {
+      name: $('newName').value,
+      instrument: $('newKind').value,
+      bpm: +$('newTempo').value,
+      bars: +$('newBars').value,
+    });
+    $('newDialog').close();
+    switchTo(song, null, 'notes');
+  };
+  $('createProject').onclick = begin;
+  $('projects').onclick = () => switchTo(null);
+  $('examples').replaceChildren(
+    ...[
+      openingSong(Score),
+      { ...Score.preset(3), title: 'Solo eléctrico', theme: 'ocean' },
+      { ...Score.preset(1), title: 'Octavas de bajo', theme: 'violet' },
+    ].map((song) => card(song)),
+  );
+  window.projectCommand = (action) => {
+    if (busy || document.querySelector('dialog[open]')) return;
+    if (action === 'home') return switchTo(null);
+    if (action === 'new') return begin();
+    if (['open', 'compose', 'save'].includes(action) && (action !== 'save' || current))
+      $(action).click();
+  };
+  if (embedded) switchTo(embedded);
+  else {
+    showHome(true);
+    ready.then(() => {
+      if (!current) paintRecent();
+    });
+  }
+  return { switchTo, persist };
+}
+if (typeof module !== 'undefined') module.exports = { blankProject, filterProjects, projectStore };
 
 </script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const icons = {
+    find: 'M20 20l-4-4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
     spark: 'M10 3c0 6-2 8-8 9 6 1 8 3 8 9 1-6 3-8 9-9-6-1-8-3-9-9zM19 2v6m-3-3h6',
     edit: 'm4 16 12-12 4 4L8 20l-5 1z M14 6l4 4',
     down: 'm6 10 6 6 6-6',
@@ -6680,6 +7591,9 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
     muted = false,
     initial = true;
   let audio = null,
+    recording = null,
+    expectedFile = '',
+    version = 0,
     filename = '',
     pcm = null,
     undo = [],
@@ -6987,6 +7901,7 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   };
   document.addEventListener('keydown', (e) => {
     if (
+      $('studio').hidden ||
       e.code !== 'Space' ||
       e.target.matches('button, input, textarea, select, a') ||
       document.querySelector('dialog[open]')
@@ -7384,6 +8299,7 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
       $(button).disabled = true;
       try {
         await handler(file);
+        library.persist();
       } catch (e) {
         toast(e.message || 'No se pudo leer el archivo.');
       } finally {
@@ -7393,10 +8309,12 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   }
   fileInput('importFile', 'riffFile', async (file) => {
     if (file.size > 8e6) throw Error('Elige un archivo MIDI o TAB de menos de 8 MB.');
+    const opened = version;
     const title = file.name.replace(/\.[^.]+$/, '').slice(0, 70);
     const m = /\.midi?$/i.test(file.name)
       ? RiffImport.midi(await file.arrayBuffer(), project.bass)
       : { steps: Score.parseTab(await file.text(), 16, project.bass) };
+    if (opened !== version) return;
     replaceRiff(m.steps, m.tempo, title);
     toast(m.message || 'Riff importado. Puedes ajustar las notas y el tempo.');
   });
@@ -7441,7 +8359,19 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   $('start').oninput = () => setOffset(+$('start').value);
   fileInput('addAudio', 'music', async (file) => {
     if (file.size > 160e6) throw Error('Elige un audio de menos de 160 MB.');
-    const decoded = await Sound.context().decodeAudioData(await file.arrayBuffer());
+    const opened = version;
+    const bytes = await file.arrayBuffer();
+    const decoded = await Sound.context().decodeAudioData(bytes.slice(0));
+    if (opened !== version) return;
+    attachAudio(decoded, bytes, file.name);
+    setOffset(project.offset);
+    showSong();
+  });
+  function attachAudio(decoded, bytes, name) {
+    recording = bytes;
+    expectedFile = name;
+    filename = name;
+    audio = decoded;
     const samples = decoded.getChannelData(0);
     peaks = Array.from({ length: 250 }, (_, i) => {
       let peak = 0;
@@ -7454,11 +8384,7 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
       return clamp(peak * 59, 1, 59);
     });
     $('synthOnly').checked = false;
-    audio = decoded;
-    filename = file.name;
-    setOffset(project.offset);
-    showSong();
-  });
+  }
   $('detect').onclick = () => {
     try {
       const steps = RiffImport.detect(
@@ -7478,6 +8404,8 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   $('removeAudio').onclick = () => {
     pause();
     audio = null;
+    recording = null;
+    expectedFile = '';
     filename = '';
     project.offset = 0;
     refresh(true);
@@ -7497,7 +8425,7 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   }
   $('save').onclick = () => {
     download(
-      new Blob([JSON.stringify({ ...project, audioFile: filename }, null, 2)], {
+      new Blob([JSON.stringify({ ...project, audioFile: expectedFile }, null, 2)], {
         type: 'application/json',
       }),
       slug() + '.riff.json',
@@ -7506,19 +8434,9 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
   };
   fileInput('open', 'projectFile', async (file) => {
     if (file.size > 2e6) throw Error('Elige un proyecto de Fretcut de menos de 2 MB.');
-    const data = JSON.parse(await file.text()),
-      next = Score.validate(data);
-    pause();
-    project = next;
-    audio = null;
-    filename = '';
-    undo = [];
-    showStyle();
-    refresh(true);
-    if (data.audioFile) {
-      changeTab('song');
-      toast('Vuelve a adjuntar ' + data.audioFile + ' para usar tu grabación.');
-    } else toast('Proyecto abierto.');
+    const data = JSON.parse(await file.text());
+    Score.validate(data);
+    await library.switchTo(data);
   });
   document
     .querySelectorAll('[data-close]')
@@ -7588,19 +8506,44 @@ if (typeof module !== 'undefined') module.exports = projectFromDraft;
       if (controller === operation) controller = null;
     }
   };
-  connectDesktop((next) => {
+  const stopEditing = () => {
     pause();
-    project = next;
-    audio = null;
-    filename = '';
-    undo = [];
-    showStyle();
-    refresh(true);
-    changeTab('style');
-  }, toast);
-  showStyle();
-  refresh(true);
-  document.fonts.ready.then(draw);
+    Sound.stopPreview();
+  };
+  const library = projectLibrary({
+    icon,
+    toast,
+    pause: stopEditing,
+    embedded: embedded ? project : null,
+    snapshot: () => ({
+      song: project,
+      recording,
+      audioName: expectedFile,
+      synthOnly: $('synthOnly').checked,
+    }),
+    restore(next, nextTab, { decoded, bytes, name, synthOnly }) {
+      version++;
+      project = next;
+      undo = [];
+      audio = null;
+      recording = null;
+      filename = '';
+      expectedFile = typeof name === 'string' ? name : '';
+      if (decoded) attachAudio(decoded, bytes, name);
+      $('synthOnly').checked = synthOnly;
+      if (looping) $('loop').click();
+      changeTab('style');
+      showStyle();
+      refresh(true);
+      changeTab(nextTab);
+      if (expectedFile && !decoded)
+        toast('Vuelve a adjuntar ' + expectedFile + ' para usar tu grabación.');
+    },
+  });
+  connectDesktop((next) => library.switchTo(next), toast, stopEditing);
+  document.fonts.ready.then(() => {
+    if (!$('studio').hidden) draw();
+  });
 })();
 
 </script>

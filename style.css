@@ -1396,3 +1396,353 @@ p:empty {
     scroll-behavior: auto !important;
   }
 }
+
+/* Project library */
+#projects {
+  font-size: 13px;
+  color: #d6d4de;
+  background: #27272d;
+  padding: 0 11px;
+  border: 1px solid #37373e;
+}
+#projects:hover {
+  background: #34343d;
+}
+#localState {
+  color: #aeabb7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#localState[data-state='error'],
+#removeProject {
+  color: #ffad93;
+}
+body.browsing header nav {
+  margin-left: auto;
+}
+body.browsing #projectTitle,
+body.browsing #projects,
+body.browsing #save,
+body.browsing #export,
+body.browsing #localState {
+  display: none;
+}
+#home {
+  overflow: auto;
+  min-height: 0;
+  background: radial-gradient(ellipse at 72% -20%, #30283a55, transparent 63%), #141417;
+}
+.shelf {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 76px) clamp(24px, 5vw, 70px);
+}
+.shelfHead,
+.shelfDivider,
+.cardFoot,
+#searchBox,
+.cardMain,
+.sample,
+#accountRow {
+  display: flex;
+  align-items: center;
+}
+.shelfHead {
+  gap: 22px;
+  justify-content: space-between;
+  margin-bottom: 31px;
+}
+.shelf h1 {
+  margin: 0 0 5px;
+  letter-spacing: -1.4px;
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.2;
+  font-weight: 770;
+  outline: none;
+}
+#storageHint,
+.shelfDivider span,
+#noMatch {
+  color: var(--muted);
+  font-size: 13px;
+}
+#searchBox {
+  width: min(300px, 34vw);
+  background: var(--input);
+  border: 1px solid #38383f;
+  border-radius: 12px;
+  padding: 0 12px;
+  gap: 9px;
+  margin: 0;
+}
+#searchBox input {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  min-width: 0;
+  height: 42px;
+}
+#searchBox:focus-within {
+  border-color: var(--wave);
+}
+.cards,
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.projectCard,
+.startCard,
+.sample {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #202025;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.projectCard:hover,
+.sample:hover,
+.startCard:hover {
+  border-color: #665860;
+  transform: translateY(-2px);
+}
+.projectCard:focus-within {
+  border-color: var(--wave);
+}
+.cardMain {
+  padding: 0;
+  align-items: stretch;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  gap: 0;
+}
+.cardMain canvas,
+.sample canvas {
+  display: block;
+  min-width: 0;
+}
+.cardMain canvas {
+  width: 100%;
+  aspect-ratio: 2.2/1;
+  object-fit: cover;
+}
+.cardCaption {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.cardMain .cardCaption {
+  padding: 16px 18px 9px;
+}
+.cardCaption strong,
+.cardCaption span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardCaption strong {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.cardCaption span,
+.cardFoot {
+  color: #aba9b6;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cardFoot {
+  justify-content: space-between;
+  padding: 0 10px 9px 18px;
+}
+.cardFoot button {
+  min-height: 30px;
+  padding: 0 8px;
+}
+.cardFoot button i {
+  width: 16px;
+}
+.startCard {
+  min-height: 226px;
+  flex-direction: column;
+  background: #1d1c21;
+  border: 1px dashed #47444e;
+  gap: 12px;
+  color: var(--accent);
+  font-size: 16px;
+}
+.startCard i {
+  width: 54px;
+  height: 54px;
+  background: #362924;
+  padding: 14px;
+  border-radius: 50%;
+}
+.startCard small {
+  color: #b4aeb4;
+  font-size: 13px;
+  font-weight: 500;
+}
+.shelfDivider {
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  margin: 42px 0 17px;
+}
+.shelfDivider h2 {
+  font-size: 19px;
+}
+.sample {
+  padding: 0;
+  gap: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  padding-right: 14px;
+}
+.sample canvas {
+  width: 34%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+}
+.sample .cardCaption strong {
+  font-size: 15px;
+}
+#newForm .gold {
+  width: 100%;
+  margin-top: 22px;
+}
+#newForm label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+#services {
+  margin: 18px 0 13px;
+}
+#accountRow {
+  gap: 8px;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #161619;
+  font-size: 13px;
+}
+#accountState:before {
+  content: '';
+  display: inline-block;
+  vertical-align: 1px;
+  margin-right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a8693;
+}
+#accountState[data-state='connected']:before {
+  background: #72dfb1;
+  box-shadow: 0 0 9px #56cc9488;
+}
+#authAction {
+  color: var(--wave);
+  min-height: 28px;
+  padding: 0 6px;
+  white-space: normal;
+}
+#cancelAI {
+  width: 100%;
+  margin-top: 6px;
+}
+#aiHelp {
+  color: #b4b2be;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#aiDialog.busy #aiStatus:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #8479aa;
+  border-top-color: white;
+  border-radius: 50%;
+  margin-right: 9px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1220px) {
+  #localState:not([data-state='error']) {
+    display: none;
+  }
+  #projects span {
+    display: none;
+  }
+  header {
+    gap: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .cards,
+  .samples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shelfHead {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #searchBox {
+    width: 100%;
+  }
+  .shelf {
+    padding: 26px 18px;
+  }
+  #localState,
+  #save span {
+    display: none;
+  }
+  #projects {
+    padding: 0 8px;
+  }
+  .shelfDivider {
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+}
+@media (max-width: 585px) {
+  .cards,
+  .samples {
+    grid-template-columns: 1fr;
+  }
+  .startCard {
+    min-height: 165px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  #createProject {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  header {
+    gap: 4px;
+  }
+  #home {
+    overflow: visible;
+  }
+  .sample canvas {
+    aspect-ratio: 1.3;
+  }
+}

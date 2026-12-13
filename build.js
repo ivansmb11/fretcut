@@ -22,7 +22,7 @@ if (/<(link|script|img) [^>]*(src|href)="(?!data:)/i.test(page))
   throw Error('A local dependency is missing');
 writeFileSync('Fretcut.html', page);
 if (process.argv[2] && process.argv[3]) {
-  const song = JSON.stringify(JSON.parse(read(process.argv[2]))).replaceAll('<', '\u003c');
+  const song = JSON.stringify(JSON.parse(read(process.argv[2]))).replaceAll('<', '\\u003c');
   const demo = page.replace(
     '<body>',
     () => '<body><script id="openingProject" type="application/json">' + song + '</script>',

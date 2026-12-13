@@ -19,14 +19,23 @@
     <script src="src/opening.js" defer></script>
     <script src="src/transport.js" defer></script>
     <script src="src/desktop.js" defer></script>
+    <script src="src/projects.js" defer></script>
     <script src="src/studio.js" defer></script>
   </head>
   <body>
     <header>
       <div class="brand"><img src="icon.svg" alt="" width="37" height="37" />Fretcut</div>
+      <button
+        id="projects"
+        title="Cerrar proyecto y volver a Mis proyectos (⌘W)"
+        aria-label="Mis proyectos"
+      >
+        <i data-icon="grid"></i><span>Proyectos</span>
+      </button>
       <button id="projectTitle" title="Editar el título" aria-label="Editar el título">
         <span id="projectName"></span><i data-icon="edit"></i>
       </button>
+      <span id="localState" role="status"></span>
       <nav aria-label="Proyecto">
         <button id="compose" title="Crear con IA" aria-label="Crear con IA">
           <i data-icon="spark"></i><span>Crear con IA</span>
@@ -34,7 +43,10 @@
         <button id="open" title="Abrir proyecto" aria-label="Abrir proyecto">
           <i data-icon="folder"></i><span>Abrir</span>
         </button>
-        <button id="save" title="Guardar proyecto" aria-label="Guardar proyecto">
+        <button id="createProject" class="gold" hidden>
+          <i data-icon="plus"></i>Nuevo proyecto
+        </button>
+        <button id="save" title="Guardar una copia (.riff.json)" aria-label="Guardar una copia">
           <i data-icon="save"></i><span>Guardar</span>
         </button>
         <button id="export" class="gold">
@@ -42,7 +54,32 @@
         </button>
       </nav>
     </header>
-    <main>
+    <section id="home" aria-labelledby="homeTitle" hidden>
+      <div class="shelf">
+        <div class="shelfHead">
+          <div>
+            <h1 id="homeTitle" tabindex="-1">Mis proyectos</h1>
+            <p id="storageHint">Tus cambios se guardan automáticamente en este dispositivo.</p>
+          </div>
+          <label id="searchBox"
+            ><i data-icon="find"></i
+            ><input
+              type="search"
+              id="projectSearch"
+              placeholder="Buscar canción o artista"
+              aria-label="Buscar canción o artista"
+          /></label>
+        </div>
+        <div id="recent" class="cards"></div>
+        <p id="noMatch" hidden>No hay proyectos con ese nombre.</p>
+        <div class="shelfDivider">
+          <h2>Inspiración</h2>
+          <span>Abre una copia para editarla</span>
+        </div>
+        <div id="examples" class="samples"></div>
+      </div>
+    </section>
+    <main id="studio">
       <aside id="library" aria-label="Instrumentos">
         <div class="libraryHead">
           <h2>Instrumentos</h2>
@@ -373,19 +410,54 @@
     <input hidden type="file" id="projectFile" accept=".json,.riff" />
     <input hidden type="file" id="riffFile" accept=".txt,.tab,.mid,.midi" />
     <input hidden type="file" id="music" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" />
+    <dialog id="newDialog" aria-labelledby="newHeading">
+      <form id="newForm">
+        <div class="row">
+          <h2 id="newHeading">Nuevo proyecto</h2>
+          <button type="button" data-close aria-label="Cerrar"><i data-icon="close"></i></button>
+        </div>
+        <label
+          >Nombre de la canción<input
+            id="newName"
+            maxlength="70"
+            placeholder="Sin título"
+            autocomplete="off"
+            autofocus
+        /></label>
+        <label>Instrumento<select id="newKind"></select></label>
+        <div class="fields">
+          <label
+            >Tempo (BPM)<input id="newTempo" type="number" value="110" min="40" max="240" required
+          /></label>
+          <label
+            >Compases<input id="newBars" type="number" value="8" min="1" max="128" required
+          /></label>
+        </div>
+        <button type="submit" class="gold">Crear proyecto</button>
+      </form>
+    </dialog>
+    <dialog id="removeDialog">
+      <h2>Quitar de Mis proyectos</h2>
+      <p id="removeInfo"></p>
+      <div class="row">
+        <button data-close autofocus>Cancelar</button
+        ><button id="removeProject">Quitar de este dispositivo</button>
+      </div>
+    </dialog>
     <dialog id="aiDialog">
       <div class="row">
         <h2>Crear con IA</h2>
         <button data-close aria-label="Cerrar"><i data-icon="close"></i></button>
       </div>
-      <p id="aiHelp">
-        Elige un asistente. Se abrirá su sesión en Terminal. Cuando apruebes el envío del arreglo,
-        podrás revisarlo aquí.
-      </p>
       <div id="services" class="choices segmented">
-        <button data-provider="codex" aria-pressed="true">ChatGPT · Codex</button
+        <button data-provider="codex" aria-pressed="true">ChatGPT</button
         ><button data-provider="claude" aria-pressed="false">Claude Code</button>
       </div>
+      <div id="accountRow">
+        <span id="accountState" role="status">Comprobando sesión…</span
+        ><button id="authAction" type="button" hidden>Conectar</button>
+      </div>
+      <p id="aiHelp"></p>
       <label for="prompt">Describe tu video</label
       ><textarea
         rows="4"
@@ -394,10 +466,11 @@
         placeholder="Un riff de funk en Mi menor, 8 compases a 108 BPM, con una Strat roja y rasgueos apagados."
       ></textarea>
       <p id="aiStatus" role="status"></p>
-      <button class="gold" id="ask"><i data-icon="spark"></i><span>Abrir Codex</span></button>
+      <button class="gold" id="ask"><i data-icon="spark"></i><span>Generar arreglo</span></button>
+      <button id="cancelAI" hidden>Cancelar generación</button>
       <div id="aiPreview" hidden>
         <p></p>
-        <button class="gold" id="useSong">Abrir arreglo en el editor</button>
+        <button class="gold" id="useSong">Abrir como proyecto nuevo</button>
       </div>
       <p id="aiError" role="alert"></p>
     </dialog>
